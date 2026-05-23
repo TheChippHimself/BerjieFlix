@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BERJIEFLIX - It Was, It Is, It Will</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Global Background Music Player -->
+    <audio id="bg-music" loop>
+        <source src="./images/kalapastanganan.mp3" type="audio/mpeg">
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Global Header / Navigation Bar -->
+    <header class="app-header">
+        <div class="header-left">
+            <span class="logo" id="logo-btn">BERJIEFLIX</span>
+            <nav class="nav-links">
+                <span class="nav-link active" id="nav-home">Home</span>
+                <span class="nav-link" id="nav-episodes">Episodes</span>
+            </nav>
+        </div>
+        <div class="header-right">
+            <!-- Music Controller Visualizer -->
+            <button id="music-toggle-btn" class="icon-btn" title="Toggle Background Music">
+                <span class="music-bars">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </span>
+                <i data-lucide="music"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- VIEW CONTAINER FOR SPA ROUTING -->
+    <main id="view-container">
+
+        <!-- 1. HOMEPAGE VIEW -->
+        <section id="view-home" class="spa-view active">
+            <div class="hero-banner"
+                style="background-image: linear-gradient(to bottom, rgba(0,0,0,0.1) 0%, rgba(20,20,20,0.9) 90%), url('./images/hero_banner.png');">
+                <div class="hero-content">
+                    <h1 class="hero-title animate-title">IT WAS, IT IS, IT WILL</h1>
+                    <p class="hero-description">Time does surprise me. Time does confuse me. I spent so long trying to
+                        predict the current, never realizing that its only purpose was to carry me toward you. Now, I no
+                        longer look for direction, because the water brought me to the only shore that matters, and I am
+                        sure that in this, the past, present, and future finally find their home in us.</p>
+                    <div class="hero-buttons">
+                        <button id="home-play-btn" class="btn btn-primary">
+                            <i data-lucide="play" class="btn-icon"></i> Play
+                        </button>
+                        <button id="home-info-btn" class="btn btn-secondary">
+                            <i data-lucide="info" class="btn-icon"></i> More Info
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-vignette"></div>
+            </div>
+        </section>
+
+        <!-- 2. EPISODES VIEW -->
+        <section id="view-episodes" class="spa-view">
+            <div class="episodes-container">
+                <!-- Left/Center Content: Details & Episode List -->
+                <div class="episodes-content-left">
+                    <div class="series-meta">
+                        <span class="meta-tag">67% Match</span>
+                        <span class="meta-year">2026</span>
+                        <span class="meta-age">12+</span>
+                        <span class="meta-seasons">1 Season</span>
+                        <span class="meta-hd">Ultra HD 4K</span>
+                    </div>
+                    <h2 class="series-subtitle">BERJIEFLIX Original Series</h2>
+                    <p class="series-summary">Time. A thief of moments but a master of meetings. Holds "what was" and
+                        "what will be" into the heartbeat of "now"</p>
+
+                    <div class="tab-header">
+                        <span class="tab-item active">Episodes</span>
+                    </div>
+
+                    <!-- Dynamic Episodes List -->
+                    <div class="episodes-list" id="episodes-list-container">
+                        <!-- Javascript will inject 7 episodes here -->
+                    </div>
+
+                    <!-- Locked/Blurry Season Footer -->
+                    <div class="more-episodes-section">
+                        <h3 class="more-episodes-title">MORE EPISODES</h3>
+                        <div class="locked-cards-container">
+                            <div class="locked-card">
+                                <div class="locked-image-container">
+                                    <div class="blur-overlay"></div>
+                                    <i data-lucide="lock" class="lock-icon"></i>
+                                </div>
+                                <div class="locked-info">
+                                    <span class="locked-title">Ep 8: FOREVER</span>
+                                    <span class="locked-desc">Release date: The rest of our lives.</span>
+                                </div>
+                            </div>
+                            <div class="locked-card">
+                                <div class="locked-image-container">
+                                    <div class="blur-overlay"></div>
+                                    <i data-lucide="lock" class="lock-icon"></i>
+                                </div>
+                                <div class="locked-info">
+                                    <span class="locked-title">Ep 9: BEYOND</span>
+                                    <span class="locked-desc">Release date: To infinity and back.</span>
+                                </div>
+                            </div>
+                            <div class="locked-card">
+                                <div class="locked-image-container">
+                                    <div class="blur-overlay"></div>
+                                    <i data-lucide="lock" class="lock-icon"></i>
+                                </div>
+                                <div class="locked-info">
+                                    <span class="locked-title">Ep 10: IT WILL (PART II)</span>
+                                    <span class="locked-desc">Release date: The sequel to our dreams.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Sidebar: Interactive Episode Feature Preview -->
+                <div class="episodes-content-right">
+                    <div class="preview-card" id="detail-preview-card">
+                        <div class="preview-img-container">
+                            <img id="preview-card-img" src="./images/series_poster.png" alt="BERJIEFLIX Poster">
+                            <div class="preview-overlay"></div>
+                            <button id="preview-play-btn" class="preview-play-icon">
+                                <i data-lucide="play"></i>
+                            </button>
+                        </div>
+                        <div class="preview-details">
+                            <h3 class="preview-title" id="preview-card-title">Select an Episode</h3>
+                            <div class="preview-meta">
+                                <span class="preview-dur" id="preview-card-dur">45m</span>
+                            </div>
+                            <p class="preview-desc" id="preview-card-desc">Click play on any episode to unlock the
+                                gallery memories, or click episode items to preview their logs here.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. EPISODE OVERVIEW VIEW -->
+        <section id="view-overview" class="spa-view">
+            <div class="overview-wrapper">
+                <div class="overview-nav">
+                    <button class="back-btn" id="overview-back-btn">
+                        <i data-lucide="arrow-left"></i> <span>Back to Episodes</span>
+                    </button>
+                </div>
+
+                <div class="overview-hero-container">
+                    <div class="overview-hero" id="overview-hero-banner">
+                        <button id="overview-play-btn" class="overview-play-btn-large" title="Play Episode Story">
+                            <i data-lucide="play"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="overview-details-container">
+                    <div class="overview-meta">
+                        <span class="meta-tag">99% Match</span>
+                        <span class="meta-year" id="overview-year-tag">2026</span>
+                        <span class="meta-age">18+</span>
+                        <span class="meta-seasons" id="overview-dur-tag">15m</span>
+                        <span class="meta-hd">Ultra HD 4K</span>
+                    </div>
+                    <h1 class="overview-title" id="overview-title">EPISODE TITLE</h1>
+                    <p class="overview-synopsis" id="overview-description">Episode description goes here...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. ESSAY & STORIES PAGE VIEW -->
+        <section id="view-essay" class="spa-view">
+            <div class="essay-wrapper">
+                <div class="essay-nav">
+                    <button class="back-btn" id="essay-back-btn">
+                        <i data-lucide="arrow-left"></i> <span>Back to Overview</span>
+                    </button>
+                </div>
+
+                <article class="essay-container">
+                    <header class="essay-header">
+                        <span class="essay-subtitle" id="essay-subtitle-tag">EPISODE X</span>
+                        <h1 class="essay-title" id="essay-title">EPISODE TITLE</h1>
+
+                    </header>
+
+                    <div class="essay-content" id="essay-content-container">
+                        <!-- Dynamic text injected here -->
+                    </div>
+                </article>
+
+                <!-- Integrated Carousel Photo Gallery -->
+                <div class="essay-gallery-section" id="essay-gallery-section">
+                    <h2 class="gallery-row-title">Episode Memories & Captures</h2>
+                    <div class="carousel-wrapper">
+                        <button class="carousel-control prev" id="carousel-prev-btn">
+                            <i data-lucide="chevron-left"></i>
+                        </button>
+                        <div class="gallery-carousel" id="gallery-carousel-container">
+                            <!-- Javascript will inject photos here -->
+                        </div>
+                        <button class="carousel-control next" id="carousel-next-btn">
+                            <i data-lucide="chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FULLSCREEN LIGHTBOX MODAL -->
+    <div id="lightbox-modal" class="lightbox">
+        <span class="lightbox-close" id="lightbox-close-btn">&times;</span>
+        <button class="lightbox-nav prev" id="lightbox-prev-btn">
+            <i data-lucide="chevron-left"></i>
+        </button>
+        <div class="lightbox-content-wrapper">
+            <img class="lightbox-content" id="lightbox-img" src="" alt="Lightbox View" style="display: none;">
+            <video class="lightbox-content" id="lightbox-video" src="" autoplay loop muted playsinline controls style="display: none;"></video>
+            <div class="lightbox-caption" id="lightbox-caption">Photo Caption</div>
+        </div>
+        <button class="lightbox-nav next" id="lightbox-next-btn">
+            <i data-lucide="chevron-right"></i>
+        </button>
+    </div>
+
+    <!-- Script File -->
+    <script src="app.js"></script>
+</body>
+
+</html>
